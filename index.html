@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181420">
+  <meta name="referrer" content="no-referrer">
+  <title>vifage Wrapped · Demo</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#181420;color:#fbf6ed;font:500 16px/1.3 Arial,Helvetica,sans-serif}
+    .demo{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:clamp(35px,8vw,150px);padding:26px}
+    .intro{width:min(36vw,455px);display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+    .intro h1{margin:0;font-size:min(7vw,98px);letter-spacing:-.088em;line-height:.88;font-weight:900}
+    .intro h1 span{display:block;color:#cebbff}
+    .intro p{max-width:29ch;font-size:clamp(17px,1.7vw,25px);letter-spacing:-.04em;margin:0;text-wrap:pretty}
+    .intro>strong{display:flex;align-items:center;gap:8px;font:600 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em;color:#d0ff85}
+    .intro>strong::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+    .choices{display:flex;align-items:center;gap:10px}
+    .choices button,.choices select{font:600 15px Arial,sans-serif;border:1.5px solid #625972;background:#282234;color:#fff9ed;cursor:pointer;padding:12px 14px;border-radius:15px;min-height:44px}
+    .choices select{max-width:65vw}
+    .choices :focus-visible{outline:2px solid #cebbff;outline-offset:3px}
+    .intro small{color:#b4aebf;font-size:14px;max-width:36ch;line-height:1.4}
+    #viewer{height:min(880px,calc(100vh - 52px));height:min(880px,calc(100dvh - 52px));width:clamp(350px,48vh,460px);min-height:466px;border-radius:32px;overflow:hidden;
+      box-shadow:0 40px 90px #07051055,0 0 0 1px #ffffff18}
+    @media(max-width:820px),(max-height:554px){
+      .demo{padding:0;gap:0;flex-direction:column-reverse;justify-content:center}
+      .intro{width:min(100%,520px);padding:4px 14px max(5px,env(safe-area-inset-bottom));display:flex;align-items:center;flex-direction:row;justify-content:space-between;gap:6px}
+      .intro h1,.intro p,.intro small{display:none}.intro>strong{font-size:11px;gap:6px}
+      .choices{gap:6px}.choices select,.choices button{font-size:13px;border:0;padding:7px;min-height:39px;border-radius:11px}
+      #viewer{width:min(100%,520px);height:calc(100vh - 49px);height:calc(100dvh - 49px - env(safe-area-inset-bottom) - env(safe-area-inset-top));min-height:290px;
+        margin-top:env(safe-area-inset-top);border-radius:0}
+    }
+    @media (max-width:350px){.intro{padding-inline:7px}.intro>strong{font-size:10px}.choices select{max-width:48vw}}
+  </style>
+</head>
+<body>
+  <div class="demo">
+    <aside class="intro">
+      <strong id="tag">Демо</strong>
+      <h1>vifage<span>Wrapped</span></h1>
+      <p id="description">Итоги года для твоего бота. Листай главы, выбирай месяц и переворачивай карты.</p>
+      <div class="choices">
+        <select id="sample" aria-label="Пример данных">
+          <option value="full">Полная история</option>
+          <option value="compact">Только цифры</option>
+          <option value="empty">Нет данных</option>
+        </select>
+        <button type="button" id="language" lang="en" aria-label="Switch to English">EN</button>
+      </div>
+      <small id="disclosure">Все данные вымышлены. Для демо не нужны Telegram, аккаунт и токен бота.</small>
+    </aside>
+    <div id="viewer"><noscript>Для просмотра нужен JavaScript. JavaScript is required.</noscript></div>
+  </div>
+  <script type="module" src="./demo/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vifage Wrapped v1",
+  "description": "A single owner's recap. Inclusive calendar dates. Use normalizeRecap for cross-field validations and privacy.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": { "$ref": "#/$defs/date" },
+        "end": { "$ref": "#/$defs/date" }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "\\S"
+    },
+    "firstDay": { "$ref": "#/$defs/date" },
+    "activeDays": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 366
+    },
+    "months": {
+      "description": "Active days by month from the period start; null means unknown.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "dates": {
+      "description": "If present, complete active dates for the period.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/date" },
+      "minItems": 0,
+      "maxItems": 366
+    },
+    "streak": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 366
+        },
+        "start": { "$ref": "#/$defs/date" },
+        "end": { "$ref": "#/$defs/date" }
+      },
+      "required": [
+        "length"
+      ],
+      "dependentRequired": {
+        "start": [
+          "end"
+        ],
+        "end": [
+          "start"
+        ]
+      }
+    },
+    "cards": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "received": { "$ref": "#/$defs/count" },
+        "distinct": { "$ref": "#/$defs/count" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/card" },
+          "minItems": 0,
+          "maxItems": 24
+        },
+        "rarest": { "$ref": "#/$defs/card" }
+      }
+    },
+    "rank": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "place": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "place"
+      ]
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 72,
+            "pattern": "\\S"
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "pattern": "\\S"
+          },
+          "image": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "\\S"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "\\S"
+              },
+              { "$ref": "#/$defs/count" }
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "value"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "images": { "type": "boolean", "default": false },
+        "rank": { "type": "boolean", "default": false },
+        "name": { "type": "boolean", "default": false },
+        "export": { "type": "boolean", "default": false },
+        "cards": { "type": "boolean", "default": true },
+        "highlights": { "type": "boolean", "default": true }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "period"
+  ],
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[1-9]\\d{3}-\\d{2}-\\d{2}$"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 72,
+          "pattern": "\\S"
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "pattern": "\\S"
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "\\S"
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "\\S"
+        },
+        "backImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "title"
+      ]
+    }
+  }
+}
